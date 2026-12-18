@@ -1,5 +1,10 @@
 +++
+title = '{{ replace .File.ContentBaseName "-" " " | title }}'
+slug = '{{ .File.ContentBaseName }}'
 date = '{{ .Date }}'
 draft = true
-title = '{{ replace .File.ContentBaseName "-" " " | title }}'
+categories = ['动画漫谈']
+tags = []
+description = ''
+image = ''
 +++

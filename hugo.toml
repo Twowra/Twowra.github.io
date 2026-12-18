@@ -1,20 +1,41 @@
 baseURL = 'https://Twowra.github.io/'
+defaultContentLanguage = 'zh'
 locale = 'zh'
+hasCJKLanguage = true
 title = '大笨蛋的博客'
 theme = 'stack'
 
+[pagination]
+pagerSize = 5
+
+[permalinks]
+post = '/p/:slug/'
+page = '/:slug/'
+
 [params]
 mainSections = ['post']
+rssFullContent = true
+favicon = 'img/avatar.png'
 
 [params.sidebar]
 emoji = '😚'
 subtitle = '动画爱好者，时不时发一些技术学习内容喵'
-avatar = '/images/tsutsukakushitsukiko.png'
+avatar = 'img/avatar.png'
 
 [params.article]
 math = false
 toc = true
+readingTime = true
 
+[params.widgets]
+homepage = [
+    { type = 'search' },
+    { type = 'categories', params = { limit = 10 } },
+    { type = 'tag-cloud', params = { limit = 15 } },
+]
+page = [
+    { type = 'toc' },
+]
 
 [params.comments]
 enabled = true
@@ -26,19 +47,42 @@ repoID = 'R_kgDOUSI2jA'
 category = 'Announcements'
 categoryID = 'DIC_kwDOUSI2jM4DFIwP'
 mapping = 'pathname'
-lightTheme = 'github_light'
-darkTheme = 'github_dark'
-
-
-
+lightTheme = 'light'
+darkTheme = 'dark'
+lang = 'zh-CN'
+reactionsEnabled = 1
+emitMetadata = 0
+inputPosition = 'top'
+loading = 'lazy'
 
 [params.footer]
 since = 2026
 customText = '笨蛋的碎碎念'
 
+[[menu.social]]
+identifier = 'github'
+name = 'GitHub'
+url = 'https://github.com/Twowra'
+[menu.social.params]
+icon = 'brand-github'
+newTab = true
 
+[[menu.social]]
+identifier = 'rss'
+name = 'RSS'
+url = '/index.xml'
+[menu.social.params]
+icon = 'rss'
+newTab = true
 
-
+# 如需添加 B 站或其他社交链接，可取消注释并配置对应图标：
+# [[menu.social]]
+# identifier = 'bilibili'
+# name = 'Bilibili'
+# url = 'https://space.bilibili.com/你的UID'
+# [menu.social.params]
+# icon = 'link'
+# newTab = true
 
 [markup.goldmark.renderer]
 unsafe = true

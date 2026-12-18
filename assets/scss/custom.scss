@@ -1,0 +1,44 @@
+/* 正文纯文字段落自动首行缩进两格，排除图片、视频、画廊与手动标记段落 */
+.article-content {
+    > p {
+        text-indent: 2em;
+        line-height: 1.85;
+    }
+
+    > p:has(img),
+    > p:has(figure),
+    > p:has(video),
+    > p:has(.gallery),
+    > p.no-indent,
+    .gallery,
+    figure,
+    blockquote p {
+        text-indent: 0;
+    }
+
+    video {
+        max-width: 100%;
+        border-radius: var(--card-border-radius);
+    }
+}
+
+/* 首页欢迎语与卡片风格协调 */
+.homepage-welcome {
+    text-align: center;
+    margin: 0.5rem 0 1.75rem;
+    line-height: 1.7;
+
+    h1 {
+        margin: 0 0 0.4rem;
+        font-size: 2.2rem;
+    }
+
+    blockquote {
+        display: inline-block;
+        margin: 0;
+        padding: 0.2rem 1rem;
+        border-inline-start: none;
+        color: var(--card-text-color-secondary);
+        font-size: 1.45rem;
+    }
+}
