@@ -7,8 +7,8 @@ param(
     [ValidatePattern('^[a-z0-9]+(?:-[a-z0-9]+)*$')]
     [string]$Slug,
 
-    [ValidateSet('动画漫谈', '技术笔记', '随笔')]
-    [string]$Category = '技术笔记',
+    [ValidateNotNullOrEmpty()]
+    [string]$Category = '动画漫谈',
 
     [switch]$Draft,
 

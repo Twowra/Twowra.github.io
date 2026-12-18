@@ -6,7 +6,7 @@ param(
 
     [string]$Title = '',
 
-    [ValidateSet('动画漫谈', '技术笔记', '随笔')]
+    [ValidateNotNullOrEmpty()]
     [string]$Category = '动画漫谈',
 
     [string[]]$Tags = @(),
