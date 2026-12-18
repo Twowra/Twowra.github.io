@@ -4,6 +4,7 @@ locale = 'zh'
 hasCJKLanguage = true
 title = '大笨蛋的博客'
 theme = 'stack'
+disableHugoGeneratorInject = true
 
 [pagination]
 pagerSize = 5
@@ -65,14 +66,6 @@ name = 'GitHub'
 url = 'https://github.com/Twowra'
 [menu.social.params]
 icon = 'brand-github'
-newTab = true
-
-[[menu.social]]
-identifier = 'rss'
-name = 'RSS'
-url = '/index.xml'
-[menu.social.params]
-icon = 'rss'
 newTab = true
 
 # 如需添加 B 站或其他社交链接，可取消注释并配置对应图标：

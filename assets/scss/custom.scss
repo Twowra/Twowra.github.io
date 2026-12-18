@@ -20,6 +20,27 @@
         max-width: 100%;
         border-radius: var(--card-border-radius);
     }
+
+    .img-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 1rem;
+        margin: 1.5em 0;
+        text-indent: 0;
+
+        figure {
+            margin: 0;
+            width: auto;
+            max-width: 100%;
+        }
+    }
+
+    > p.no-indent img {
+        display: inline-block;
+        height: auto;
+    }
 }
 
 /* 首页欢迎语与卡片风格协调 */
@@ -40,5 +61,58 @@
         border-inline-start: none;
         color: var(--card-text-color-secondary);
         font-size: 1.45rem;
+    }
+}
+
+/* 放大中间主内容区宽度，收窄右侧搜索与标签栏 */
+.container.extended {
+    @include respond(md) {
+        --left-sidebar-max-width: 22%;
+        --right-sidebar-max-width: 20%;
+    }
+
+    @include respond(lg) {
+        --left-sidebar-max-width: 17%;
+        --right-sidebar-max-width: 19%;
+    }
+
+    @include respond(xl) {
+        --left-sidebar-max-width: 14%;
+        --right-sidebar-max-width: 17%;
+    }
+}
+
+/* 右侧栏搜索框与分类/标签小组件精简尺寸，减少视觉占用 */
+.right-sidebar {
+    --widget-separation: 24px;
+    --widget-icon-size: 24px;
+
+    .search-form.widget {
+        --button-size: 44px;
+
+        label {
+            font-size: 1.15rem;
+            top: 8px;
+            inset-inline-start: 14px;
+        }
+
+        input {
+            font-size: 1.35rem;
+            padding: 24px 44px 10px 14px;
+        }
+
+        button svg {
+            width: 17px;
+            height: 17px;
+        }
+    }
+
+    .tagCloud .tagCloud-tags {
+        gap: 6px;
+
+        a {
+            padding: 5px 12px;
+            font-size: 1.25rem;
+        }
     }
 }

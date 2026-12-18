@@ -3,6 +3,15 @@
 /resources/
 .hugo_build.lock
 
+# 敏感配置与日志缓存
+.env
+.env.*
+*.key
+*.pem
+*.log
+*.bak
+tools/local-config.json
+
 # 系统文件
 Thumbs.db
 .DS_Store

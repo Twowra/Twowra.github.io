@@ -23,4 +23,3 @@ menu:
 ## 联系与订阅
 
 - **GitHub**：[Twowra](https://github.com/Twowra)
-- **RSS 订阅**：[订阅本站](/index.xml)

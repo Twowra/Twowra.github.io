@@ -2,41 +2,29 @@
 
 基于 **Hugo + Stack 主题** 构建的个人博客，部署于 GitHub Pages。
 
+## 图形化写作助手（推荐）
+
+直接双击根目录下的 **`打开博客助手.bat`** 即可打开简洁的 Windows 桌面图形界面：
+- 一键新建文章、打开本地编辑器、切换草稿/发布
+- 自动压缩图片并清除 EXIF 定位隐私，一键生成原比例/并排排版代码
+- 图形化选择 Obsidian 笔记并一键脱敏导入
+- 一键本地预览、发布前安全体检、构建并推送上线
+
 ## 目录结构
 
-- `hugo.toml`：全站配置（语言、短链接、右侧组件、Giscus 评论、社交图标等）
+- `hugo.toml`：全站配置（语言、短链接、右侧组件、Giscus 评论、安全开关等）
 - `assets/img/avatar.png`：站点头像与 Favicon
-- `assets/scss/custom.scss`：自定义样式（正文自动首行缩进两格等）
+- `assets/scss/custom.scss`：自定义样式（正文自动首行缩进、宽中栏窄右栏、图片并排等）
+- `layouts/_partials/head/custom.html`：安全响应头（CSP、Referrer-Policy、`nosniff`）
+- `layouts/_markup/render-link.html`：外部链接自动追加 `rel="noopener noreferrer"`
 - `content/post/<slug>/index.md`：每篇文章使用独立 Page Bundle 目录存放正文与配套图片
 - `content/page/`：导航页面（归档 `archives`、搜索 `search`、友链 `links`、关于 `about`）
-- `content/categories/`：分类定义与低饱和度胶囊配色（`动画漫谈`、`技术笔记`、`随笔`）
-- `scripts/`：Windows PowerShell 一键写作、导入、预览与发布脚本
+- `tools/BlogStudio.ps1`：图形化博客助手源码
+- `scripts/`：底层命令行脚本（`new-post.ps1`、`import-obsidian.ps1`、`preview.ps1`、`security-check.ps1`、`publish.ps1`）
 
-## 写作与图片约定
+## 常用命令行脚本（可选）
 
-1. **一文一目录（Page Bundle）**：文章统一放在 `content/post/<英文slug>/index.md`，配套图片直接放同目录并在正文写 `![图注](图片名.jpg "图注")`，Stack 会自动完成响应式缩放与点击灯箱放大。
-2. **并排双图**：两张图片写在同一行用空格隔开即可自动并排：
-   ```markdown
-   ![左图](a.jpg "左图") ![右图](b.jpg "右图")
-   ```
-3. **自动首行缩进**：正文纯文字段落会由 CSS 自动缩进两格，无需再手动输入 `&emsp;`。若某段居中文字或视频不需要缩进，可使用 `<p class="no-indent" ...>`。
-
-## 常用脚本（PowerShell）
-
-- **新建文章**：
-  ```powershell
-  .\scripts\new-post.ps1 -Slug "my-new-post" -Title "文章标题" -Category "动画漫谈" -Tags @("动画","随笔")
-  ```
-- **从 Obsidian 导入文章**（支持自动复制本地图片及路径脱敏）：
-  ```powershell
-  .\scripts\import-obsidian.ps1 -SourcePath "C:\Users\TWOWR\Desktop\记事\ob\文章.md" -Slug "my-article" -Category "技术笔记" -SanitizePaths
-  ```
-- **本地预览**（包含草稿）：
-  ```powershell
-  .\scripts\preview.ps1
-  ```
-- **校验并一键推送上线**（自动识别本地 Git）：
-  ```powershell
-  .\scripts\publish.ps1 -Message "feat: 新增文章"
-  ```
-  > 加 `-DryRun` 参数可仅执行构建检查与状态预览，不实际提交或推送。
+- **安全与隐私体检**：`.\scripts\security-check.ps1`
+- **从 Obsidian 导入**：`.\scripts\import-obsidian.ps1 -SourcePath "<你的Obsidian笔记路径>\文章.md" -Slug "my-article" -Category "随笔" -SanitizePaths`
+- **本地预览**：`.\scripts\preview.ps1`
+- **校验并推送上线**：`.\scripts\publish.ps1 -Message "feat: 新增文章"`
