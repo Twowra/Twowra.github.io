@@ -4,7 +4,7 @@ slug = 'recent-tinkering'
 date = 2026-12-19T15:10:00+08:00
 draft = false
 categories = ['技术笔记']
-tags = ['折腾', '串流', 'Live2D', '桌宠']
+tags = ['折腾','Live2D']
 image = 'cover.jpg'
 +++
 
