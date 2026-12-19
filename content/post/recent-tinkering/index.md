@@ -66,6 +66,8 @@ image = 'cover.jpg'
   <video controls preload="metadata" style="width: 100%;" src="video.mp4"></video>
 </p>
 
+<p class="no-indent" style="text-align: center;">公网串流效果</p>
+
 [^1]: https://moonlight-stream.org/
 
 [^2]: https://github.com/SunshineStream/Sunshine
