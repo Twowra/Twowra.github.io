@@ -58,7 +58,7 @@ loading = 'lazy'
 
 [params.footer]
 since = 2026
-customText = '笨蛋的碎碎念'
+customText = '笨蛋的碎碎念<br/>站内看板娘为《变态王子与不笑猫》“筒隐月子”非官方同人二创（©さがら総・カントク / KADOKAWA），仅供个人非商用展示，不提供下载。如有侵权请联系 <a href="mailto:tsutsukakushisuki@outlook.com">tsutsukakushisuki@outlook.com</a> 立即删除。'
 
 [[menu.social]]
 identifier = 'github'

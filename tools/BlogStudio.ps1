@@ -527,6 +527,264 @@ function Resolve-GitExe {
                     </Border>
                 </Grid>
             </TabItem>
+
+            <!-- Tab 5: 页面编辑（主页/归档/搜索/友链/关于） -->
+            <TabItem Header="  页面编辑  ">
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="185"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: Page Selector -->
+                    <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="导航页面" FontSize="14" FontWeight="Bold" Foreground="#0F172A" Margin="4,0,0,10"/>
+                            <ListBox x:Name="LstPages" SelectedIndex="0" BorderThickness="0" Background="Transparent" FontSize="13">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="Padding" Value="10,9"/>
+                                        <Setter Property="Margin" Value="0,0,0,4"/>
+                                        <Setter Property="Cursor" Value="Hand"/>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                                <ListBoxItem Content="主页（欢迎语与站点）"/>
+                                <ListBoxItem Content="归档（菜单与标题）"/>
+                                <ListBoxItem Content="搜索（菜单与标题）"/>
+                                <ListBoxItem Content="友链（可视化增删）"/>
+                                <ListBoxItem Content="关于（正文与简介）"/>
+                            </ListBox>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Right: Switchable Editors -->
+                    <Grid Grid.Column="2">
+                        <!-- Panel 0: 主页 & 站点信息 -->
+                        <Border x:Name="PnlPageHome" Style="{StaticResource CardBorder}" Visibility="Visible">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock Text="主页与站点基础信息" FontSize="15" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,10"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="96"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="96"/>
+                                            <ColumnDefinition Width="110"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="博客标题" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,0,8"/>
+                                        <TextBox x:Name="TxtSiteTitle" Grid.Row="0" Grid.Column="1" Margin="0,0,12,8"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="2" Text="头像表情" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,0,8"/>
+                                        <TextBox x:Name="TxtSiteEmoji" Grid.Row="0" Grid.Column="3" Margin="0,0,0,8"/>
+
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="侧栏副标题" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,0,8"/>
+                                        <TextBox x:Name="TxtSiteSubtitle" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,0,0,8"/>
+
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="页脚文字" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,0,8"/>
+                                        <TextBox x:Name="TxtFooterText" Grid.Row="2" Grid.Column="1" Margin="0,0,12,8"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="2" Text="每页文章数" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,0,8"/>
+                                        <TextBox x:Name="TxtPagerSize" Grid.Row="2" Grid.Column="3" Margin="0,0,0,8"/>
+
+                                        <TextBlock Grid.Row="3" Grid.Column="0" Text="菜单名称" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,0,8"/>
+                                        <TextBox x:Name="TxtHomeMenuName" Grid.Row="3" Grid.Column="1" Margin="0,0,12,8"/>
+                                        <Button x:Name="BtnChangeAvatar" Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="2" Content="更换站点头像（自动压缩）" Margin="0,0,0,8"/>
+                                    </Grid>
+
+                                    <TextBlock Text="主页欢迎语（支持 Markdown）" Foreground="#475569" Margin="0,6,0,6"/>
+                                    <TextBox x:Name="TxtHomeBody" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                             VerticalContentAlignment="Top" Height="150" FontFamily="Consolas" Padding="10"/>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                        <Button x:Name="BtnSaveHome" Content="保存主页与站点设置" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
+                                        <Button x:Name="BtnOpenHomeFile" Content="打开 _index.md" Margin="0,0,8,0"/>
+                                        <Button x:Name="BtnOpenHugoToml" Content="打开 hugo.toml"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+
+                        <!-- Panel 1: 归档 -->
+                        <Border x:Name="PnlPageArchives" Style="{StaticResource CardBorder}" Visibility="Collapsed" VerticalAlignment="Top">
+                            <StackPanel>
+                                <TextBlock Text="归档页设置" FontSize="15" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,6"/>
+                                <TextBlock Text="归档页会自动按年份汇总你发布的所有文章，这里可调整标题、菜单排序与是否显示。" FontSize="12" Foreground="#64748B" Margin="0,0,0,14"/>
+                                <Grid MaxWidth="420" HorizontalAlignment="Left">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="96"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="页面标题" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,0,10"/>
+                                    <TextBox x:Name="TxtArchTitle" Grid.Row="0" Grid.Column="1" Width="280" Margin="0,0,0,10"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="菜单排序权重" VerticalAlignment="Center" Foreground="#475569"/>
+                                    <TextBox x:Name="TxtArchWeight" Grid.Row="1" Grid.Column="1" Width="280" ToolTip="数字越小越靠前，如 -70"/>
+                                </Grid>
+                                <CheckBox x:Name="ChkArchInMenu" Content="在左侧导航栏显示「归档」" IsChecked="True" Margin="0,12,0,16"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="BtnSaveArchives" Content="保存归档页设置" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
+                                    <Button x:Name="BtnOpenArchFile" Content="打开原文件"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Panel 2: 搜索 -->
+                        <Border x:Name="PnlPageSearch" Style="{StaticResource CardBorder}" Visibility="Collapsed" VerticalAlignment="Top">
+                            <StackPanel>
+                                <TextBlock Text="搜索页设置" FontSize="15" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,6"/>
+                                <TextBlock Text="搜索页的 HTML 与 JSON 索引输出配置会自动保留，这里可调整标题、排序与是否显示在左侧菜单。" FontSize="12" Foreground="#64748B" Margin="0,0,0,14"/>
+                                <Grid MaxWidth="420" HorizontalAlignment="Left">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="96"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="页面标题" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,0,10"/>
+                                    <TextBox x:Name="TxtSearchTitle" Grid.Row="0" Grid.Column="1" Width="280" Margin="0,0,0,10"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="菜单排序权重" VerticalAlignment="Center" Foreground="#475569"/>
+                                    <TextBox x:Name="TxtSearchWeight" Grid.Row="1" Grid.Column="1" Width="280" ToolTip="数字越小越靠前，如 -60"/>
+                                </Grid>
+                                <CheckBox x:Name="ChkSearchInMenu" Content="在左侧导航栏显示「搜索」" IsChecked="True" Margin="0,12,0,16"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="BtnSaveSearch" Content="保存搜索页设置" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
+                                    <Button x:Name="BtnOpenSearchFile" Content="打开原文件"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Panel 3: 友链 -->
+                        <Border x:Name="PnlPageLinks" Style="{StaticResource CardBorder}" Visibility="Collapsed">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Text="友链管理（可视化增删、排序与本地头像压缩）" FontSize="15" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,8"/>
+
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
+                                    <TextBlock Text="标题" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,6,0"/>
+                                    <TextBox x:Name="TxtLinksTitle" Width="100" Margin="0,0,12,0"/>
+                                    <TextBlock Text="权重" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,6,0"/>
+                                    <TextBox x:Name="TxtLinksWeight" Width="64" Margin="0,0,12,0"/>
+                                    <CheckBox x:Name="ChkLinksInMenu" Content="显示在左侧菜单" IsChecked="True" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <CheckBox x:Name="ChkLinksComments" Content="开启评论" IsChecked="False" VerticalAlignment="Center"/>
+                                </StackPanel>
+
+                                <DataGrid x:Name="GridLinks" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True"
+                                          SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                                          BorderBrush="#E2E8F0" BorderThickness="1" Background="#FFFFFF" RowHeight="28"
+                                          HorizontalGridLinesBrush="#F1F5F9" CanUserAddRows="False">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="站点名称" Binding="{Binding Title}" Width="140"/>
+                                        <DataGridTextColumn Header="网址" Binding="{Binding Website}" Width="190"/>
+                                        <DataGridTextColumn Header="图标" Binding="{Binding Image}" Width="90"/>
+                                        <DataGridTextColumn Header="简介" Binding="{Binding Description}" Width="*"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+
+                                <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,8,0,8">
+                                    <Button x:Name="BtnLinkUp" Content="上移" Margin="0,0,6,0"/>
+                                    <Button x:Name="BtnLinkDown" Content="下移" Margin="0,0,6,0"/>
+                                    <Button x:Name="BtnLinkDel" Content="删除选中友链" Style="{StaticResource DangerButton}"/>
+                                </StackPanel>
+
+                                <Border Grid.Row="4" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="64"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="64"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="名称" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,0,6"/>
+                                        <TextBox x:Name="TxtLinkName" Grid.Row="0" Grid.Column="1" Margin="0,0,10,6"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="2" Text="网址" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,0,6"/>
+                                        <TextBox x:Name="TxtLinkUrl" Grid.Row="0" Grid.Column="3" Margin="0,0,10,6" ToolTip="https://..."/>
+                                        <Button x:Name="BtnLinkAdd" Grid.Row="0" Grid.Column="4" Grid.RowSpan="2" Content="添加到列表" VerticalAlignment="Center" Padding="12,14"/>
+
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="简介" VerticalAlignment="Center" Foreground="#475569"/>
+                                        <TextBox x:Name="TxtLinkDesc" Grid.Row="1" Grid.Column="1" Margin="0,0,10,0"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="2" Text="图标" VerticalAlignment="Center" Foreground="#475569"/>
+                                        <Grid Grid.Row="1" Grid.Column="3" Margin="0,0,10,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox x:Name="TxtLinkImg" ToolTip="可选：留空、填外链或点右侧选本地图片"/>
+                                            <Button x:Name="BtnPickLinkImg" Grid.Column="1" Content="选图" Margin="6,0,0,0" Padding="8,4"/>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+
+                                <StackPanel Grid.Row="5" Orientation="Horizontal">
+                                    <Button x:Name="BtnSaveLinks" Content="保存友链页" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
+                                    <Button x:Name="BtnOpenLinksFile" Content="打开原文件"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Panel 4: 关于 -->
+                        <Border x:Name="PnlPageAbout" Style="{StaticResource CardBorder}" Visibility="Collapsed">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Text="关于页编辑（支持 Markdown）" FontSize="15" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,10"/>
+                                <Grid Grid.Row="1" Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="68"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="68"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="68"/>
+                                        <ColumnDefinition Width="70"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="页面标题" VerticalAlignment="Center" Foreground="#475569"/>
+                                    <TextBox x:Name="TxtAboutTitle" Grid.Column="1" Margin="0,0,10,0"/>
+                                    <TextBlock Grid.Column="2" Text="页面简介" VerticalAlignment="Center" Foreground="#475569"/>
+                                    <TextBox x:Name="TxtAboutDesc" Grid.Column="3" Margin="0,0,10,0"/>
+                                    <TextBlock Grid.Column="4" Text="排序权重" VerticalAlignment="Center" Foreground="#475569"/>
+                                    <TextBox x:Name="TxtAboutWeight" Grid.Column="5"/>
+                                </Grid>
+                                <CheckBox x:Name="ChkAboutInMenu" Grid.Row="2" Content="在左侧导航栏显示「关于」" IsChecked="True" Margin="0,0,0,8"/>
+                                <TextBox x:Name="TxtAboutBody" Grid.Row="3" AcceptsReturn="True" TextWrapping="Wrap"
+                                         VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
+                                         FontFamily="Consolas" Padding="10"/>
+                                <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,10,0,0">
+                                    <Button x:Name="BtnSaveAbout" Content="保存关于页" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
+                                    <Button x:Name="BtnOpenAboutFile" Content="打开原文件"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
         </TabControl>
 
         <!-- Bottom Log Panel -->
@@ -562,6 +820,13 @@ foreach ($name in @(
     'BtnStartPreview', 'BtnStopPreview', 'BtnOpenBrowser', 'BtnSecurityCheck', 'TxtCommitMsg', 'BtnDryRun', 'BtnPublish',
     'BtnRefreshChanges', 'TxtChangesSummary', 'GridChanges',
     'GridCategories', 'BtnDeleteCategory', 'TxtCatName', 'TxtCatSlug', 'CmbCatColorPreset', 'TxtCatColor', 'TxtCatDesc', 'BtnCreateCategory',
+    'LstPages', 'PnlPageHome', 'PnlPageArchives', 'PnlPageSearch', 'PnlPageLinks', 'PnlPageAbout',
+    'TxtSiteTitle', 'TxtSiteEmoji', 'TxtSiteSubtitle', 'TxtFooterText', 'TxtPagerSize', 'TxtHomeMenuName', 'BtnChangeAvatar', 'TxtHomeBody', 'BtnSaveHome', 'BtnOpenHomeFile', 'BtnOpenHugoToml',
+    'TxtArchTitle', 'TxtArchWeight', 'ChkArchInMenu', 'BtnSaveArchives', 'BtnOpenArchFile',
+    'TxtSearchTitle', 'TxtSearchWeight', 'ChkSearchInMenu', 'BtnSaveSearch', 'BtnOpenSearchFile',
+    'TxtLinksTitle', 'TxtLinksWeight', 'ChkLinksInMenu', 'ChkLinksComments', 'GridLinks', 'BtnLinkUp', 'BtnLinkDown', 'BtnLinkDel',
+    'TxtLinkName', 'TxtLinkUrl', 'TxtLinkDesc', 'TxtLinkImg', 'BtnPickLinkImg', 'BtnLinkAdd', 'BtnSaveLinks', 'BtnOpenLinksFile',
+    'TxtAboutTitle', 'TxtAboutDesc', 'TxtAboutWeight', 'ChkAboutInMenu', 'TxtAboutBody', 'BtnSaveAbout', 'BtnOpenAboutFile',
     'BtnClearLog', 'TxtLog'
 )) {
     $ctrl[$name] = $window.FindName($name)
@@ -752,9 +1017,104 @@ function Load-GitChanges {
     }
 }
 
+$script:LinksCollection = New-Object System.Collections.ObjectModel.ObservableCollection[object]
+$script:AboutDateCache = '2026-09-08'
+$script:ArchivesDateCache = '2026-09-08'
+
+function Load-Pages {
+    # 1. hugo.toml
+    $hugoPath = Join-Path $script:RepoRoot 'hugo.toml'
+    if (Test-Path $hugoPath) {
+        $toml = [System.IO.File]::ReadAllText($hugoPath, [System.Text.Encoding]::UTF8)
+        if ($toml -match "(?m)^title\s*=\s*['""](.*?)['""]") { $ctrl['TxtSiteTitle'].Text = $matches[1] }
+        if ($toml -match "(?m)^emoji\s*=\s*['""](.*?)['""]") { $ctrl['TxtSiteEmoji'].Text = $matches[1] }
+        if ($toml -match "(?m)^subtitle\s*=\s*['""](.*?)['""]") { $ctrl['TxtSiteSubtitle'].Text = $matches[1] }
+        if ($toml -match "(?m)^customText\s*=\s*['""](.*?)['""]") { $ctrl['TxtFooterText'].Text = $matches[1] }
+        if ($toml -match "(?m)^pagerSize\s*=\s*(\d+)") { $ctrl['TxtPagerSize'].Text = $matches[1] }
+    }
+
+    # 2. content/_index.md
+    $homePath = Join-Path $script:RepoRoot 'content\_index.md'
+    if (Test-Path $homePath) {
+        $raw = [System.IO.File]::ReadAllText($homePath, [System.Text.Encoding]::UTF8)
+        if ($raw -match '(?s)\A---\r?\n(.*?)\r?\n---\r?\n?(.*)$') {
+            $fm = $matches[1]; $body = $matches[2].TrimStart("`r", "`n")
+            if ($fm -match '(?m)^\s+name:\s*(.+?)\s*$') { $ctrl['TxtHomeMenuName'].Text = $matches[1].Trim().Trim('"').Trim("'") }
+            $ctrl['TxtHomeBody'].Text = $body
+        } else {
+            $ctrl['TxtHomeBody'].Text = $raw
+        }
+    }
+
+    # 3. archives
+    $archPath = Join-Path $script:RepoRoot 'content\page\archives\index.md'
+    if (Test-Path $archPath) {
+        $raw = [System.IO.File]::ReadAllText($archPath, [System.Text.Encoding]::UTF8)
+        if ($raw -match '(?m)^title:\s*(.+?)\s*$') { $ctrl['TxtArchTitle'].Text = $matches[1].Trim().Trim('"').Trim("'") }
+        if ($raw -match '(?m)^date:\s*(.+?)\s*$') { $script:ArchivesDateCache = $matches[1].Trim().Trim('"').Trim("'") }
+        if ($raw -match '(?m)^\s+weight:\s*(-?\d+)') { $ctrl['TxtArchWeight'].Text = $matches[1] }
+        $ctrl['ChkArchInMenu'].IsChecked = ($raw -match '(?m)^menu:')
+    }
+
+    # 4. search
+    $searchPath = Join-Path $script:RepoRoot 'content\page\search\index.md'
+    if (Test-Path $searchPath) {
+        $raw = [System.IO.File]::ReadAllText($searchPath, [System.Text.Encoding]::UTF8)
+        if ($raw -match '(?m)^title:\s*(.+?)\s*$') { $ctrl['TxtSearchTitle'].Text = $matches[1].Trim().Trim('"').Trim("'") }
+        if ($raw -match '(?m)^\s+weight:\s*(-?\d+)') { $ctrl['TxtSearchWeight'].Text = $matches[1] }
+        $ctrl['ChkSearchInMenu'].IsChecked = ($raw -match '(?m)^menu:')
+    }
+
+    # 5. links
+    $script:LinksCollection = New-Object System.Collections.ObjectModel.ObservableCollection[object]
+    $linksPath = Join-Path $script:RepoRoot 'content\page\links\index.md'
+    if (Test-Path $linksPath) {
+        $raw = [System.IO.File]::ReadAllText($linksPath, [System.Text.Encoding]::UTF8)
+        if ($raw -match '(?m)^title:\s*(.+?)\s*$') { $ctrl['TxtLinksTitle'].Text = $matches[1].Trim().Trim('"').Trim("'") }
+        if ($raw -match '(?m)^\s+weight:\s*(-?\d+)') { $ctrl['TxtLinksWeight'].Text = $matches[1] }
+        $ctrl['ChkLinksInMenu'].IsChecked = ($raw -match '(?m)^menu:')
+        $ctrl['ChkLinksComments'].IsChecked = ($raw -match '(?m)^comments:\s*true')
+
+        if ($raw -match '(?s)\r?\nlinks:\s*\r?\n(.*?)(?=\r?\n(?:menu|comments|---)\b|\z)') {
+            $block = $matches[1]
+            $cur = $null
+            foreach ($line in ($block -split '\r?\n')) {
+                if ($line -match '^\s*-\s*title:\s*(.*)$') {
+                    if ($cur) { $script:LinksCollection.Add($cur) }
+                    $cur = [PSCustomObject]@{ Title = $matches[1].Trim().Trim('"').Trim("'"); Description = ''; Website = ''; Image = '' }
+                } elseif ($cur -and $line -match '^\s+description:\s*(.*)$') {
+                    $cur.Description = $matches[1].Trim().Trim('"').Trim("'")
+                } elseif ($cur -and $line -match '^\s+website:\s*(.*)$') {
+                    $cur.Website = $matches[1].Trim().Trim('"').Trim("'")
+                } elseif ($cur -and $line -match '^\s+image:\s*(.*)$') {
+                    $cur.Image = $matches[1].Trim().Trim('"').Trim("'")
+                }
+            }
+            if ($cur) { $script:LinksCollection.Add($cur) }
+        }
+    }
+    $ctrl['GridLinks'].ItemsSource = $script:LinksCollection
+
+    # 6. about
+    $aboutPath = Join-Path $script:RepoRoot 'content\page\about\index.md'
+    if (Test-Path $aboutPath) {
+        $raw = [System.IO.File]::ReadAllText($aboutPath, [System.Text.Encoding]::UTF8)
+        if ($raw -match '(?s)\A---\r?\n(.*?)\r?\n---\r?\n?(.*)$') {
+            $fm = $matches[1]; $body = $matches[2].TrimStart("`r", "`n")
+            if ($fm -match '(?m)^title:\s*(.+?)\s*$') { $ctrl['TxtAboutTitle'].Text = $matches[1].Trim().Trim('"').Trim("'") }
+            if ($fm -match '(?m)^description:\s*(.+?)\s*$') { $ctrl['TxtAboutDesc'].Text = $matches[1].Trim().Trim('"').Trim("'") }
+            if ($fm -match '(?m)^date:\s*(.+?)\s*$') { $script:AboutDateCache = $matches[1].Trim().Trim('"').Trim("'") }
+            if ($fm -match '(?m)^\s+weight:\s*(-?\d+)') { $ctrl['TxtAboutWeight'].Text = $matches[1] }
+            $ctrl['ChkAboutInMenu'].IsChecked = ($fm -match '(?m)^menu:')
+            $ctrl['TxtAboutBody'].Text = $body
+        }
+    }
+}
+
 function Refresh-All {
     Load-Posts
     Load-Categories
+    Load-Pages
     Load-GitChanges
 }
 
@@ -1340,6 +1700,301 @@ $ctrl['BtnPublish'].Add_Click({
     }
 })
 
+$ctrl['BtnClearLog'].Add_Click({ $ctrl['TxtLog'].Clear() })
+
+# Tab 5: 页面编辑交互逻辑
+$ctrl['LstPages'].Add_SelectionChanged({
+    $panels = @($ctrl['PnlPageHome'], $ctrl['PnlPageArchives'], $ctrl['PnlPageSearch'], $ctrl['PnlPageLinks'], $ctrl['PnlPageAbout'])
+    $idx = $ctrl['LstPages'].SelectedIndex
+    for ($i = 0; $i -lt $panels.Count; $i++) {
+        if ($panels[$i]) {
+            $panels[$i].Visibility = if ($i -eq $idx) { [System.Windows.Visibility]::Visible } else { [System.Windows.Visibility]::Collapsed }
+        }
+    }
+})
+
+function Escape-YamlStr {
+    param([string]$Val)
+    return $Val.Replace('\', '\\').Replace('"', '\"')
+}
+
+$ctrl['BtnChangeAvatar'].Add_Click({
+    try {
+        $dlg = New-Object System.Windows.Forms.OpenFileDialog
+        $dlg.Filter = "图片文件|*.png;*.jpg;*.jpeg;*.webp;*.bmp"
+        $dlg.Title = "选择新的站点头像（自动缩至 <=512px PNG 并清除 EXIF）"
+        if ($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { return }
+
+        $dstDir = Join-Path $script:RepoRoot 'assets\img'
+        New-Item -ItemType Directory -Force -Path $dstDir | Out-Null
+        $dstPath = Join-Path $dstDir 'avatar.png'
+
+        $img = [System.Drawing.Image]::FromFile($dlg.FileName)
+        $maxDim = 512
+        if ($img.Width -gt $maxDim -or $img.Height -gt $maxDim) {
+            $ratio = [Math]::Min($maxDim / $img.Width, $maxDim / $img.Height)
+            $nw = [int][Math]::Round($img.Width * $ratio)
+            $nh = [int][Math]::Round($img.Height * $ratio)
+        } else {
+            $nw = $img.Width; $nh = $img.Height
+        }
+        $bmp = New-Object System.Drawing.Bitmap($nw, $nh, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+        $g = [System.Drawing.Graphics]::FromImage($bmp)
+        $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+        $g.Clear([System.Drawing.Color]::Transparent)
+        $g.DrawImage($img, 0, 0, $nw, $nh)
+        $g.Dispose()
+        $img.Dispose()
+        $bmp.Save($dstPath, [System.Drawing.Imaging.ImageFormat]::Png)
+        $bmp.Dispose()
+
+        Write-Log "站点头像已更新并压缩至 ${nw}x${nh}（assets\img\avatar.png）。"
+        Load-GitChanges
+        [System.Windows.MessageBox]::Show("头像已更新并去除定位隐私！", "完成", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information) | Out-Null
+    } catch {
+        Write-Log "更换头像失败：$($_.Exception.Message)"
+        [System.Windows.MessageBox]::Show($_.Exception.Message, "错误") | Out-Null
+    }
+})
+
+$ctrl['BtnSaveHome'].Add_Click({
+    try {
+        $siteTitle = $ctrl['TxtSiteTitle'].Text.Trim().Replace("'", "''")
+        $emoji = $ctrl['TxtSiteEmoji'].Text.Trim().Replace("'", "''")
+        $subtitle = $ctrl['TxtSiteSubtitle'].Text.Trim().Replace("'", "''")
+        $footer = $ctrl['TxtFooterText'].Text.Trim().Replace("'", "''")
+        $pager = $ctrl['TxtPagerSize'].Text.Trim()
+        if ($pager -notmatch '^\d+$' -or [int]$pager -lt 1) {
+            [System.Windows.MessageBox]::Show("每页文章数请填写正整数。") | Out-Null
+            return
+        }
+
+        $hugoPath = Join-Path $script:RepoRoot 'hugo.toml'
+        $toml = [System.IO.File]::ReadAllText($hugoPath, [System.Text.Encoding]::UTF8)
+        $toml = [regex]::Replace($toml, "(?m)^title\s*=\s*['""].*?['""]", "title = '$siteTitle'", 1)
+        $toml = [regex]::Replace($toml, "(?m)^emoji\s*=\s*['""].*?['""]", "emoji = '$emoji'", 1)
+        $toml = [regex]::Replace($toml, "(?m)^subtitle\s*=\s*['""].*?['""]", "subtitle = '$subtitle'", 1)
+        $toml = [regex]::Replace($toml, "(?m)^customText\s*=\s*['""].*?['""]", "customText = '$footer'", 1)
+        $toml = [regex]::Replace($toml, "(?m)^pagerSize\s*=\s*\d+", "pagerSize = $pager", 1)
+        [System.IO.File]::WriteAllText($hugoPath, $toml, (New-Object System.Text.UTF8Encoding($false)))
+
+        $menuName = $ctrl['TxtHomeMenuName'].Text.Trim()
+        if (-not $menuName) { $menuName = '主页' }
+        $homeBody = $ctrl['TxtHomeBody'].Text.TrimEnd()
+        $homeOut = @"
+---
+menu:
+    main:
+        name: $menuName
+        weight: -100
+        params:
+            icon: home
+---
+
+$homeBody
+"@
+        [System.IO.File]::WriteAllText((Join-Path $script:RepoRoot 'content\_index.md'), $homeOut, (New-Object System.Text.UTF8Encoding($false)))
+
+        Write-Log "已保存主页欢迎语与站点基础设置。"
+        Load-GitChanges
+        [System.Windows.MessageBox]::Show("主页与站点设置已保存！", "保存成功", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information) | Out-Null
+    } catch {
+        Write-Log "保存主页失败：$($_.Exception.Message)"
+        [System.Windows.MessageBox]::Show($_.Exception.Message, "错误") | Out-Null
+    }
+})
+
+$ctrl['BtnSaveArchives'].Add_Click({
+    try {
+        $t = Escape-YamlStr ($ctrl['TxtArchTitle'].Text.Trim())
+        if (-not $t) { $t = '归档' }
+        $w = $ctrl['TxtArchWeight'].Text.Trim()
+        if ($w -notmatch '^-?\d+$') { $w = '-70' }
+        $menuBlock = if ($ctrl['ChkArchInMenu'].IsChecked) {
+            "menu:`r`n    main:`r`n        weight: $w`r`n        params:`r`n            icon: archives"
+        } else { "" }
+        $out = "---`r`ntitle: `"$t`"`r`ndate: $($script:ArchivesDateCache)`r`nlayout: `"archives`"`r`nslug: `"archives`"`r`n"
+        if ($menuBlock) { $out += "$menuBlock`r`n" }
+        $out += "---`r`n"
+        [System.IO.File]::WriteAllText((Join-Path $script:RepoRoot 'content\page\archives\index.md'), $out, (New-Object System.Text.UTF8Encoding($false)))
+        Write-Log "已保存归档页设置。"
+        Load-GitChanges
+        [System.Windows.MessageBox]::Show("归档页设置已保存！", "保存成功", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information) | Out-Null
+    } catch {
+        Write-Log "保存归档页失败：$($_.Exception.Message)"
+        [System.Windows.MessageBox]::Show($_.Exception.Message, "错误") | Out-Null
+    }
+})
+
+$ctrl['BtnSaveSearch'].Add_Click({
+    try {
+        $t = Escape-YamlStr ($ctrl['TxtSearchTitle'].Text.Trim())
+        if (-not $t) { $t = '搜索' }
+        $w = $ctrl['TxtSearchWeight'].Text.Trim()
+        if ($w -notmatch '^-?\d+$') { $w = '-60' }
+        $menuBlock = if ($ctrl['ChkSearchInMenu'].IsChecked) {
+            "menu:`r`n    main:`r`n        weight: $w`r`n        params:`r`n            icon: search"
+        } else { "" }
+        $out = "---`r`ntitle: `"$t`"`r`nslug: `"search`"`r`nlayout: `"search`"`r`noutputs:`r`n    - html`r`n    - json`r`n"
+        if ($menuBlock) { $out += "$menuBlock`r`n" }
+        $out += "---`r`n"
+        [System.IO.File]::WriteAllText((Join-Path $script:RepoRoot 'content\page\search\index.md'), $out, (New-Object System.Text.UTF8Encoding($false)))
+        Write-Log "已保存搜索页设置。"
+        Load-GitChanges
+        [System.Windows.MessageBox]::Show("搜索页设置已保存！", "保存成功", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information) | Out-Null
+    } catch {
+        Write-Log "保存搜索页失败：$($_.Exception.Message)"
+        [System.Windows.MessageBox]::Show($_.Exception.Message, "错误") | Out-Null
+    }
+})
+
+$ctrl['BtnPickLinkImg'].Add_Click({
+    try {
+        $dlg = New-Object System.Windows.Forms.OpenFileDialog
+        $dlg.Filter = "图片文件|*.png;*.jpg;*.jpeg;*.webp;*.bmp"
+        $dlg.Title = "选择友链本地图标（自动压缩至 <=256px）"
+        if ($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { return }
+        $linksDir = Join-Path $script:RepoRoot 'content\page\links'
+        New-Item -ItemType Directory -Force -Path $linksDir | Out-Null
+        $leaf = Convert-CleanImage -SrcFile $dlg.FileName -DestDir $linksDir
+        $ctrl['TxtLinkImg'].Text = $leaf
+        Write-Log "友链图标已压缩并复制到 content\page\links\$leaf。"
+    } catch {
+        [System.Windows.MessageBox]::Show($_.Exception.Message, "错误") | Out-Null
+    }
+})
+
+$ctrl['BtnLinkAdd'].Add_Click({
+    $n = $ctrl['TxtLinkName'].Text.Trim()
+    $u = $ctrl['TxtLinkUrl'].Text.Trim()
+    $d = $ctrl['TxtLinkDesc'].Text.Trim()
+    $i = $ctrl['TxtLinkImg'].Text.Trim()
+    if (-not $n -or -not $u) {
+        [System.Windows.MessageBox]::Show("请至少填写友链的「名称」和「网址」。") | Out-Null
+        return
+    }
+    if ($u -notmatch '^https?://') {
+        $u = "https://$u"
+    }
+    $script:LinksCollection.Add([PSCustomObject]@{ Title = $n; Description = $d; Website = $u; Image = $i })
+    $ctrl['TxtLinkName'].Clear()
+    $ctrl['TxtLinkUrl'].Clear()
+    $ctrl['TxtLinkDesc'].Clear()
+    $ctrl['TxtLinkImg'].Clear()
+    Write-Log "已在列表新增友链「$n」（记得点击下方「保存友链页」生效）。"
+})
+
+$ctrl['BtnLinkDel'].Add_Click({
+    $idx = $ctrl['GridLinks'].SelectedIndex
+    if ($idx -lt 0) { [System.Windows.MessageBox]::Show("请先选中要删除的友链。") | Out-Null; return }
+    $removed = $script:LinksCollection[$idx].Title
+    $script:LinksCollection.RemoveAt($idx)
+    Write-Log "已从列表移除友链「$removed」（点击「保存友链页」生效）。"
+})
+
+$ctrl['BtnLinkUp'].Add_Click({
+    $idx = $ctrl['GridLinks'].SelectedIndex
+    if ($idx -le 0) { return }
+    $item = $script:LinksCollection[$idx]
+    $script:LinksCollection.RemoveAt($idx)
+    $script:LinksCollection.Insert($idx - 1, $item)
+    $ctrl['GridLinks'].SelectedIndex = $idx - 1
+})
+
+$ctrl['BtnLinkDown'].Add_Click({
+    $idx = $ctrl['GridLinks'].SelectedIndex
+    if ($idx -lt 0 -or $idx -ge ($script:LinksCollection.Count - 1)) { return }
+    $item = $script:LinksCollection[$idx]
+    $script:LinksCollection.RemoveAt($idx)
+    $script:LinksCollection.Insert($idx + 1, $item)
+    $ctrl['GridLinks'].SelectedIndex = $idx + 1
+})
+
+$ctrl['BtnSaveLinks'].Add_Click({
+    try {
+        $t = Escape-YamlStr ($ctrl['TxtLinksTitle'].Text.Trim())
+        if (-not $t) { $t = '友链' }
+        $w = $ctrl['TxtLinksWeight'].Text.Trim()
+        if ($w -notmatch '^-?\d+$') { $w = '-50' }
+        $commentsVal = if ($ctrl['ChkLinksComments'].IsChecked) { 'true' } else { 'false' }
+
+        $sb = New-Object System.Text.StringBuilder
+        [void]$sb.AppendLine("---")
+        [void]$sb.AppendLine("title: `"$t`"")
+        [void]$sb.AppendLine("slug: `"links`"")
+        if ($script:LinksCollection.Count -gt 0) {
+            [void]$sb.AppendLine("links:")
+            foreach ($lk in $script:LinksCollection) {
+                [void]$sb.AppendLine("  - title: `"$(Escape-YamlStr $lk.Title)`"")
+                [void]$sb.AppendLine("    description: `"$(Escape-YamlStr $lk.Description)`"")
+                [void]$sb.AppendLine("    website: `"$(Escape-YamlStr $lk.Website)`"")
+                if (-not [string]::IsNullOrWhiteSpace($lk.Image)) {
+                    [void]$sb.AppendLine("    image: `"$(Escape-YamlStr $lk.Image)`"")
+                }
+            }
+        }
+        if ($ctrl['ChkLinksInMenu'].IsChecked) {
+            [void]$sb.AppendLine("menu:")
+            [void]$sb.AppendLine("    main:")
+            [void]$sb.AppendLine("        weight: $w")
+            [void]$sb.AppendLine("        params:")
+            [void]$sb.AppendLine("            icon: link")
+        }
+        [void]$sb.AppendLine("comments: $commentsVal")
+        [void]$sb.AppendLine("---")
+
+        [System.IO.File]::WriteAllText((Join-Path $script:RepoRoot 'content\page\links\index.md'), $sb.ToString(), (New-Object System.Text.UTF8Encoding($false)))
+        Write-Log "已保存友链页（共 $($script:LinksCollection.Count) 条友链）。"
+        Load-GitChanges
+        [System.Windows.MessageBox]::Show("友链页已保存！", "保存成功", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information) | Out-Null
+    } catch {
+        Write-Log "保存友链页失败：$($_.Exception.Message)"
+        [System.Windows.MessageBox]::Show($_.Exception.Message, "错误") | Out-Null
+    }
+})
+
+$ctrl['BtnSaveAbout'].Add_Click({
+    try {
+        $t = Escape-YamlStr ($ctrl['TxtAboutTitle'].Text.Trim())
+        if (-not $t) { $t = '关于' }
+        $d = Escape-YamlStr ($ctrl['TxtAboutDesc'].Text.Trim())
+        $w = $ctrl['TxtAboutWeight'].Text.Trim()
+        if ($w -notmatch '^-?\d+$') { $w = '-40' }
+        $body = $ctrl['TxtAboutBody'].Text.TrimEnd()
+
+        $sb = New-Object System.Text.StringBuilder
+        [void]$sb.AppendLine("---")
+        [void]$sb.AppendLine("title: `"$t`"")
+        [void]$sb.AppendLine("description: `"$d`"")
+        [void]$sb.AppendLine("slug: `"about`"")
+        [void]$sb.AppendLine("date: $($script:AboutDateCache)")
+        if ($ctrl['ChkAboutInMenu'].IsChecked) {
+            [void]$sb.AppendLine("menu:")
+            [void]$sb.AppendLine("    main:")
+            [void]$sb.AppendLine("        weight: $w")
+            [void]$sb.AppendLine("        params:")
+            [void]$sb.AppendLine("            icon: user")
+        }
+        [void]$sb.AppendLine("---")
+        [void]$sb.AppendLine()
+        [void]$sb.AppendLine($body)
+
+        [System.IO.File]::WriteAllText((Join-Path $script:RepoRoot 'content\page\about\index.md'), $sb.ToString(), (New-Object System.Text.UTF8Encoding($false)))
+        Write-Log "已保存关于页。"
+        Load-GitChanges
+        [System.Windows.MessageBox]::Show("关于页已保存！", "保存成功", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information) | Out-Null
+    } catch {
+        Write-Log "保存关于页失败：$($_.Exception.Message)"
+        [System.Windows.MessageBox]::Show($_.Exception.Message, "错误") | Out-Null
+    }
+})
+
+$ctrl['BtnOpenHomeFile'].Add_Click({ Start-Process (Join-Path $script:RepoRoot 'content\_index.md') })
+$ctrl['BtnOpenHugoToml'].Add_Click({ Start-Process (Join-Path $script:RepoRoot 'hugo.toml') })
+$ctrl['BtnOpenArchFile'].Add_Click({ Start-Process (Join-Path $script:RepoRoot 'content\page\archives\index.md') })
+$ctrl['BtnOpenSearchFile'].Add_Click({ Start-Process (Join-Path $script:RepoRoot 'content\page\search\index.md') })
+$ctrl['BtnOpenLinksFile'].Add_Click({ Start-Process (Join-Path $script:RepoRoot 'content\page\links\index.md') })
+$ctrl['BtnOpenAboutFile'].Add_Click({ Start-Process (Join-Path $script:RepoRoot 'content\page\about\index.md') })
 $ctrl['BtnClearLog'].Add_Click({ $ctrl['TxtLog'].Clear() })
 
 $window.Add_Closing({

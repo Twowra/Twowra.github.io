@@ -11,7 +11,7 @@ $rules = @(
     @{ Name = '本机用户路径'; Pattern = '[A-Za-z]:\\Users\\|/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/' },
     @{ Name = '疑似密钥或令牌'; Pattern = 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{16,}|AKIA[0-9A-Z]{16}|BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY' },
     @{ Name = '内网私有IP'; Pattern = '\b192\.168\.\d{1,3}\.\d{1,3}\b|\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b' },
-    @{ Name = '个人邮箱地址'; Pattern = '[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com\b)(?!example\.com\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}' }
+    @{ Name = '个人邮箱地址'; Pattern = '(?i)(?<![A-Za-z0-9._%+-])(?!tsutsukakushisuki@outlook\.com\b)[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com\b)(?!example\.com\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}' }
 )
 
 Write-Output "[1/2] 扫描仓库源码与文章中的隐私/敏感信息..."

@@ -1,0 +1,42 @@
+{
+  "characterId": "tsukiko",
+  "name": "筒隐月子",
+  "rigUrl": "/tsukiko-pet/rig.json",
+  "avatarUrl": "/tsukiko-pet/avatar.png",
+  "noticeUrl": "/tsukiko-pet/NOTICE.txt",
+  "storageKey": "blog_pet_state_tsukiko_v1",
+  "initialSleep": true,
+  "wakeGreetingMotion": "nod",
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.19,
+      "offsetY": 10
+    },
+    "eyeGaze": {
+      "irisX": 7,
+      "irisUpY": 4.6,
+      "irisDownY": 5,
+      "pupilX": 7,
+      "pupilUpY": 4.6,
+      "pupilDownY": 5,
+      "highlightMainX": 7.8,
+      "highlightMainY": 5.2,
+      "highlightSubX": 5.8,
+      "highlightSubY": 4
+    }
+  },
+  "supportedExpressions": [
+    "default",
+    "focused",
+    "sleepy",
+    "shy",
+    "surprised"
+  ],
+  "expressionLabels": {
+    "default": "恢复默认待机",
+    "focused": "专注",
+    "sleepy": "困倦",
+    "shy": "鼓腮害羞",
+    "surprised": "惊讶"
+  }
+}

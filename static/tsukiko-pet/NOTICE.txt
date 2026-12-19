@@ -1,0 +1,13 @@
+2.5D Web Pet Widget (筒隐月子)
+================================
+
+Rendering, physics, and autonomous behavior engine adapted from
+langcore-live2d-studio (licensed under AGPL-3.0-only).
+
+License: AGPL-3.0-only
+Full license text: https://www.gnu.org/licenses/agpl-3.0.html
+
+Notes:
+- This static bundle runs 100% client-side using WebGL2.
+- No analytics, tracking, or external network requests are performed.
+- Character assets are displayed strictly for personal, non-commercial use.

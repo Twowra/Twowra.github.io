@@ -116,3 +116,35 @@
         }
     }
 }
+
+/* 关于页 Live2D 免责声明采用小两号字（正文为 1.6~1.7rem，此处用 1.3rem） */
+.article-content .live2d-disclaimer {
+    font-size: 1.3rem;
+    line-height: 1.75;
+    color: var(--card-text-color-secondary);
+
+    h2 {
+        font-size: 1.55rem;
+        margin-top: 1.2em;
+        margin-bottom: 0.6em;
+    }
+
+    h3 {
+        font-size: 1.4rem;
+        margin-top: 1.1em;
+        margin-bottom: 0.5em;
+    }
+
+    p {
+        text-indent: 0;
+        line-height: 1.75;
+    }
+
+    ol {
+        line-height: 1.75;
+    }
+
+    hr {
+        margin: 1.2em 0;
+    }
+}

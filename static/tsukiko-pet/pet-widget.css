@@ -1,0 +1,188 @@
+/* 2.5D Blog Pet Widget - Minimalist Scoped Styles */
+.blog-pet-stage {
+  position: fixed;
+  width: 180px;
+  height: 244px;
+  z-index: 9990;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.blog-pet-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: transparent;
+  pointer-events: none;
+}
+
+.blog-pet-collapse-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--card-separator-color, rgba(148, 163, 184, 0.35));
+  border-radius: 999px;
+  background: var(--card-background, rgba(255, 255, 255, 0.86));
+  color: var(--card-text-color-secondary, #475569);
+  box-shadow: var(--shadow-l1, 0 2px 8px rgba(15, 23, 42, 0.14));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 13px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease, color 150ms ease;
+}
+
+.blog-pet-collapse-btn.is-visible {
+  opacity: 0.78;
+  pointer-events: auto;
+}
+
+.blog-pet-collapse-btn:hover {
+  opacity: 1;
+  transform: scale(1.06);
+  color: var(--card-text-color-main, #0f172a);
+}
+
+.blog-pet-dock-btn {
+  position: fixed;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--card-separator-color, rgba(148, 163, 184, 0.32));
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--card-background, #ffffff);
+  box-shadow: var(--shadow-l2, 0 4px 16px rgba(15, 23, 42, 0.18));
+  cursor: pointer;
+  z-index: 9990;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.blog-pet-dock-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: var(--shadow-l3, 0 8px 24px rgba(15, 23, 42, 0.22));
+}
+
+.blog-pet-dock-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.blog-pet-menu {
+  position: fixed;
+  z-index: 9995;
+  min-width: 214px;
+  max-width: 260px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--card-background, rgba(255, 255, 255, 0.96));
+  color: var(--card-text-color-main, #1e293b);
+  border: 1px solid var(--card-separator-color, rgba(148, 163, 184, 0.26));
+  box-shadow: var(--shadow-l3, 0 12px 32px rgba(15, 23, 42, 0.2));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.blog-pet-menu-section {
+  padding: 4px 8px 5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--card-text-color-secondary, #64748b);
+}
+
+.blog-pet-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  margin-bottom: 3px;
+}
+
+.blog-pet-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--card-text-color-main, #1e293b);
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.blog-pet-menu-item:hover {
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.blog-pet-menu-item.is-active {
+  background: rgba(236, 72, 153, 0.14);
+  color: #db2777;
+  font-weight: 600;
+}
+
+.blog-pet-menu-item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.blog-pet-menu-check {
+  font-size: 12px;
+  font-weight: 700;
+  color: #db2777;
+}
+
+.blog-pet-menu-sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--card-separator-color, rgba(148, 163, 184, 0.24));
+}
+
+.blog-pet-menu-credit {
+  display: block;
+  padding: 4px 8px 2px;
+  font-size: 11px;
+  color: var(--card-text-color-tertiary, #94a3b8);
+  text-decoration: none;
+  text-align: center;
+}
+
+.blog-pet-menu-credit:hover {
+  color: var(--card-text-color-secondary, #64748b);
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .blog-pet-stage,
+  .blog-pet-dock-btn,
+  .blog-pet-menu {
+    display: none !important;
+  }
+}
